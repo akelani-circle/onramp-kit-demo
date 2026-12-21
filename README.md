@@ -5,6 +5,10 @@ Buy USDC directly into a connected MetaMask wallet with
 demonstrates how to create a secure, single-use onramp session on the server and
 open Circle's hosted onramp experience from the browser.
 
+<a href="https://studio.arc.io/app?prompt=Clone%20the%20GitHub%20repo%20https%3A%2F%2Fgithub.com%2Fcirclefin%2Fonramp-kit-demo%20and%20help%20me%20run%20it%20locally%2C%20then%20walk%20me%20through%20how%20it%20works.">
+  <img src="public/try-it-on-arc-studio.png" alt="Try it on Arc Studio" width="183" height="38">
+</a>
+
 > [!WARNING]
 > **Sandbox is the default, and leaving it that way is deliberate.**
 > `ONRAMP_API_BASE_URL` and `NEXT_PUBLIC_ONRAMP_WIDGET_BASE_URL` are set to
