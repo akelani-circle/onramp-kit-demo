@@ -5,6 +5,10 @@ Buy USDC directly into a connected MetaMask wallet with
 demonstrates how to create a secure, single-use onramp session on the server and
 open Circle's hosted onramp experience from the browser.
 
+<a href="https://studio.arc.io/app?prompt=Clone%20the%20GitHub%20repo%20https%3A%2F%2Fgithub.com%2Fcirclefin%2Fonramp-kit-demo%20and%20help%20me%20run%20it%20locally%2C%20then%20walk%20me%20through%20how%20it%20works.">
+  <img src="public/try-it-on-arc-studio.png" alt="Try it on Arc Studio" width="183" height="38">
+</a>
+
 > [!WARNING]
 > **Sandbox is the default, and leaving it that way is deliberate.**
 > `ONRAMP_API_BASE_URL` and `NEXT_PUBLIC_ONRAMP_WIDGET_BASE_URL` are set to
@@ -33,8 +37,8 @@ open Circle's hosted onramp experience from the browser.
 choice for the canary builds.
 - **MetaMask** — Install the
 [MetaMask browser extension](https://metamask.io/download/)
-- **Circle Developer account and kit key** — Create and manage kit keys in the
-[Circle Developer Console](https://console.circle.com/api-keys). A kit key
+- **Circle Developer account and API key** — Create and manage API keys in the
+[Circle Developer Console](https://console.circle.com/api-keys). An API key
 belongs to one environment: a sandbox key is rejected by production and a
 production key is rejected by sandbox, so you need the key that matches the
 environment you intend to run.
@@ -53,9 +57,9 @@ environment you intend to run.
   ```bash
    cp .env.example .env.local
   ```
-3. Add your Circle **sandbox** kit key to `.env.local`:
+3. Add your Circle **sandbox** API key to `.env.local`:
   ```bash
-   ONRAMP_KIT_KEY=KIT_KEY:<keyId>:<keySecret>
+   CIRCLE_API_KEY=TEST_API_KEY:<keyId>:<keySecret>
   ```
    Keep this key server-side. Do not expose it through a
    `NEXT_PUBLIC_` environment variable or commit `.env.local` to source
@@ -80,7 +84,7 @@ environment you intend to run.
 1. The user connects a MetaMask account from the **Wallet** tab.
 2. The browser requests a session from `POST /api/onramp/session`, providing the
   connected wallet as the destination address.
-3. The server uses `@crcl-main/onramp-kit` and `ONRAMP_KIT_KEY` to create a
+3. The server uses `@circle-fin/onramp-kit` and `CIRCLE_API_KEY` to create a
   single-use session.
 4. Selecting **Add money** opens Circle's hosted onramp experience with that
   session, mounted in a sheet over the phone screen.
@@ -100,7 +104,7 @@ the popup.
 > `NEXT_PUBLIC_ONRAMP_POPUP` — no configuration change is needed, but the
 > browser has to allow popups for the site.
 
-This separation keeps the kit key on the server. The browser receives only the
+This separation keeps the API key on the server. The browser receives only the
 short-lived session required to open the hosted experience.
 
 ## Environment Variables
@@ -108,7 +112,7 @@ short-lived session required to open the hosted experience.
 
 | Variable                             | Scope       | Purpose                                                                                                                                                |
 | ------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ONRAMP_KIT_KEY`                     | Server-side | Authenticates server requests made through Circle Onramp Kit. Must match the environment the base URLs point at.                                       |
+| `CIRCLE_API_KEY`                     | Server-side | Authenticates server requests made through Circle Onramp Kit. Must match the environment the base URLs point at.                                       |
 | `ONRAMP_API_BASE_URL`                | Server-side | Circle API endpoint. Set to `https://api-test.circle.com` for sandbox. Unset means production (`https://api.circle.com`).                              |
 | `NEXT_PUBLIC_ONRAMP_WIDGET_BASE_URL` | Browser     | Hosted widget endpoint. Set to `https://onramp-sandbox.arc.io` for sandbox. Unset means production (`https://onramp.arc.io`).                          |
 | `NEXT_PUBLIC_ONRAMP_POPUP`           | Browser     | Opt in to opening the hosted experience in a popup window. Unset (the default) embeds it in the phone UI on sandbox; production always uses the popup. |
@@ -124,7 +128,7 @@ development server after changing `NEXT_PUBLIC_ONRAMP_WIDGET_BASE_URL` or
 > production/mainnet, where transactions settle with real money and cannot be
 > reversed. Changing only one of them is refused at startup rather than run in a
 > broken half-state. Change them only for a deployment you intend to run against
-> production, and swap the kit key at the same time.
+> production, and swap the API key at the same time.
 
 
 
